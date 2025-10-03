@@ -12,7 +12,7 @@
     "db:migrate": "prisma migrate deploy",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "dev": "next dev --turbo",
+    "dev": "NEXT_PUBLIC_APP_BASE=\"http://$(ipconfig getifaddr en0 || echo localhost):3000\" next dev --turbo",
     "postinstall": "prisma generate",
     "preview": "next build && next start",
     "start": "next start",
