@@ -1,13 +1,16 @@
 {
-  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
-  "files": { "ignoreUnknown": false, "ignore": [] },
-  "formatter": { "enabled": true },
-  "organizeImports": { "enabled": true },
+  "files": {
+    "ignoreUnknown": false
+  },
+  "formatter": {
+    "enabled": true
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -22,5 +25,6 @@
       },
       "recommended": true
     }
-  }
+  },
+  "extends": ["ultracite"]
 }
