@@ -14,6 +14,12 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "style": {
+        "noMagicNumbers": "off"
+      },
+      "suspicious": {
+        "noUnknownAtRules": "off"
+      },
       "nursery": {
         "useSortedClasses": {
           "level": "warn",
