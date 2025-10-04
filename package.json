@@ -4,7 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build",
+    "postinstall": "prisma generate",
+    "dev": "node scripts/toggle-client-only.js &&  next dev --turbo",
+    "dev:host": "node scripts/toggle-client-only.js && NEXT_PUBLIC_APP_BASE=\"http://$(ipconfig getifaddr en0 || echo localhost):3000\" next dev --turbo",
+    "build": "node scripts/toggle-client-only.js && next build",
+    "build:host": "node scripts/toggle-client-only.js && NEXT_PUBLIC_APP_BASE=\"http://$(ipconfig getifaddr en0 || echo localhost):3000\" next build",
+    "start": "next start",
+    "preview": "next build && next start",
+    "tauri": "tauri",
     "check": "biome check .",
     "check:unsafe": "biome check --write --unsafe .",
     "check:write": "biome check --write .",
@@ -12,10 +19,8 @@
     "db:migrate": "prisma migrate deploy",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "dev": "NEXT_PUBLIC_APP_BASE=\"http://$(ipconfig getifaddr en0 || echo localhost):3000\" next dev --turbo",
-    "postinstall": "prisma generate",
-    "preview": "next build && next start",
-    "start": "next start",
+    "clean": "pnpm dlx rimraf .next node_modules out src-tauri/target",
+    "clean:tauri": "pnpm dlx rimraf out src-tauri/target/release",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -35,6 +40,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.2.4",
     "@tailwindcss/postcss": "^4.0.15",
+    "@tauri-apps/cli": "^2.8.4",
     "@types/node": "^20.14.10",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
